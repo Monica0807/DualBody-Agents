@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DualBody · Dashboard</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg viewBox="0 0 46 40" width="44" height="40" aria-hidden="true"><g fill="none" stroke-width="2">
+    <ellipse cx="23" cy="20" rx="22" ry="10" transform="rotate(-36 23 20)" stroke="#60d9ff"/>
+    <ellipse cx="23" cy="20" rx="22" ry="10" transform="rotate(36 23 20)" stroke="#ffac79"/>
+    </g><circle cx="14" cy="15" r="4" fill="#60d9ff"/><circle cx="32" cy="25" r="4" fill="#ffac79"/></svg>
+    <b>DualBody</b><span>Dashboard</span>
+  </div>
+  <div class="tools">
+    <a href="/phone" id="phone" hidden><svg width="13" height="18" viewBox="0 0 13 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1" width="10" height="16" rx="2.3"/><path d="M5 14.2h3" stroke-linecap="round"/></svg>Pair phone</a>
+    <div class="sync" id="sync">Connecting</div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <div class="tiny"><span id="mode">Peer review</span><span id="taskid"></span></div>
+    <div class="controls">
+      <div class="select"><select id="tasks" aria-label="Select a task" disabled><option>Task history</option></select></div>
+      <button id="replay" disabled>▶ Replay</button>
+    </div>
+  </div>
+  <div class="titleline"><h1 id="title">Waiting for a task</h1>
+    <div class="facts"><span id="status" class="pill">Idle</span><span class="timer" id="elapsed">—</span></div>
+  </div>
+  <aside class="demo" id="demo" hidden>
+    <strong>Offline demo · simulated responses</strong>
+    <span>No model calls, SSH connections or quota checks.</span>
+  </aside>
+  <section class="panel allowance" id="allowance" aria-labelledby="quotaTitle" hidden>
+    <h2 id="quotaTitle">Plan limits remaining</h2>
+    <span class="quota-help">Percentages reflect plan limits. Token counts and context space are separate.</span>
+    <button id="refreshQuota" type="button" hidden aria-live="polite" title="Updates every 5 minutes while open. Refresh manually every 30 seconds.">Refresh</button>
+    <div class="quotas" id="quotas" aria-live="polite">Checking limits…</div>
+  </section>
+  <div class="layout">
+    <section class="panel orbit">
+      <div class="cap"><h2>Agent activity</h2><span id="phase">Waiting for a task</span></div>
+      <div class="scene">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div class="star codex" id="codex"><strong>Codex</strong><small>Plan and execute</small></div>
+        <div class="star claude" id="claude"><strong>Claude</strong><small>Analyze and review</small></div>
+        <div class="star remote" id="remote"><strong>SSH worker</strong><small id="workerRole">Optional compute</small></div>
+      </div>
+      <div class="health" id="health" title="Most recent connection checks"></div>
+    </section>
+    <section class="panel stream">
+      <div class="cap"><h2>Task timeline</h2><span class="mono" id="count">00</span></div>
+      <div class="events" id="events"><div class="empty">Handoffs will appear here when a task starts.</div></div>
+      <div class="hint" id="hint">Select a stage to see its output.</div>
+    </section>
+    <section class="panel detail" id="detail">
+      <div class="cap">
+        <div class="article-heading"><span class="dot" id="dot"></span><h2 id="heading">Stage output</h2><span id="verdict" hidden></span></div>
+        <div class="controls"><button id="follow" hidden>Follow live</button><button id="prev" aria-label="Previous stage" disabled>←</button><button id="next" aria-label="Next stage" disabled>→</button></div>
+      </div>
+      <div class="meta" id="meta"></div>
+      <article id="body">Select a stage in the timeline to inspect its output.</article>
+    </section>
+  </div>
+  <footer><span id="memory">Loading shared memory…</span><span id="check">Waiting for the first connection check</span></footer>
+</main>
+</body></html>

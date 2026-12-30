@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="same-origin">
+  <title>Pair phone · DualBody</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/phone.css">
+  <script defer src="/phone.js"></script>
+</head>
+<body class="phone-page">
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg viewBox="0 0 46 40" width="44" height="40" aria-hidden="true">
+      <g fill="none" stroke-width="2">
+        <ellipse cx="23" cy="20" rx="22" ry="10" transform="rotate(-36 23 20)" stroke="#60d9ff"/>
+        <ellipse cx="23" cy="20" rx="22" ry="10" transform="rotate(36 23 20)" stroke="#ffac79"/>
+      </g>
+      <circle cx="14" cy="15" r="4" fill="#60d9ff"/><circle cx="32" cy="25" r="4" fill="#ffac79"/>
+    </svg>
+    <b>DualBody</b><span>Dashboard</span>
+  </div>
+  <a href="/">← Dashboard</a>
+</div></header>
+<main class="wrap">
+  <div class="titleline">
+    <h1>Pair phone</h1><span id="connection" class="sync" role="status">Checking</span>
+  </div>
+  <section class="panel" aria-labelledby="guide">
+    <div class="setup">
+      <div class="visual">
+        <svg id="device" viewBox="0 0 190 190" fill="none" aria-hidden="true">
+          <g stroke-width="1.4" opacity=".42">
+            <ellipse cx="95" cy="95" rx="95" ry="47" transform="rotate(-40 95 95)" stroke="#66daff"/>
+            <ellipse cx="95" cy="95" rx="95" ry="47" transform="rotate(40 95 95)" stroke="#ffac79"/>
+          </g>
+          <circle cx="39" cy="78" r="5" fill="#ffac79"/><circle cx="151" cy="78" r="5" fill="#66daff"/>
+          <g stroke="currentColor" stroke-linecap="round" stroke-width="3">
+            <rect x="59" y="30" width="72" height="130" rx="13" fill="#0d1d30"/>
+            <path d="M87 41h16M85 149h20"/>
+            <g id="waves"><path d="M74 86q21-18 42 0M81 95q14-12 28 0M88 104q7-6 14 0"/><circle cx="95" cy="113" r="1.7"/></g>
+            <path id="verified" d="m78 95 12 12 22-25" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <img id="qr" alt="Scan this QR code with your phone to pair" width="200" height="200" hidden>
+      </div>
+      <div class="instructions">
+        <h2 id="guide">Checking phone access</h2>
+        <p id="intro">One moment…</p>
+        <div id="manual" hidden>
+          <p id="manualLabel">Or visit this address on your phone</p>
+          <code id="url"></code>
+          <div id="entry"><span>Pairing code</span><strong id="pin"></strong></div>
+        </div>
+        <p id="clock" hidden></p>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="buttons">
+      <button type="button" id="start" disabled>Enable pairing</button>
+      <button type="button" id="stop" hidden>Turn off access</button>
+    </div>
+  </section>
+  <aside aria-label="Phone access and privacy">
+    <p><strong>Only pair on a trusted Wi-Fi network.</strong> HTTP traffic is unencrypted. Keep the host awake and keep both codes private.</p>
+    <p>Your phone shows limits, progress, model names and review verdicts. The host keeps custom titles and task content private.</p>
+  </aside>
+</main>
+</body>
+</html>

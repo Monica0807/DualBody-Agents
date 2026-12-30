@@ -1,0 +1,23 @@
+# Runtime state, local identities and machine-specific settings
+data/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.jsonl
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

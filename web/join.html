@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Connect to DualBody · Dashboard</title>
+<link href="/join.css" rel="stylesheet"><script src="/join.js" defer></script>
+</head>
+<body>
+<main>
+<div class="brand"><i></i><b>DualBody</b><span>Dashboard</span></div>
+<section>
+<h1>Pair your phone</h1>
+<p>On the host dashboard, select “Pair phone”. Scan the QR code or enter the eight digits below.</p>
+<form id="link" autocomplete="off">
+<label for="pin">One-time pairing code</label>
+<input id="pin" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocorrect="off" spellcheck="false" required placeholder="00000000">
+<button id="confirm" type="submit">Open read-only dashboard</button>
+</form>
+<div class="status" role="status" id="status">Use a trusted Wi-Fi network. This HTTP connection is unencrypted.</div>
+</section>
+<footer>See limits, progress and review verdicts here.<br>Full task content stays on the host.</footer>
+</main></body></html>

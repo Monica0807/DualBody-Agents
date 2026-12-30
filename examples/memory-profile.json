@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "common": "Project examples use synthetic data.",
+  "topics": {
+    "docs": {
+      "label": "Documentation",
+      "text": "The audience is familiar with basic terminal commands."
+    },
+    "testing": {
+      "label": "Testing",
+      "text": "The test suite uses the standard Python unittest library."
+    }
+  }
+}

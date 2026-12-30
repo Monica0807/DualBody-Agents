@@ -1,0 +1,5 @@
+{
+  "host": "operator@worker.example.org",
+  "expected_hostname": "worker",
+  "identity_file": "~/.ssh/worker_example"
+}

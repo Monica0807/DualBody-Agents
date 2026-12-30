@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "memory"],
+  "properties": {
+    "answer": {"type": "string"},
+    "memory": {"type": "string"}
+  }
+}
